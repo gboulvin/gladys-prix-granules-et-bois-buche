@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
 ### Added
 
 - Pellet price index read from Propellet (cloud, France): bulk, 15 kg bag, pallet and energy cost per kWh sensors, with history.
@@ -20,4 +22,5 @@ the notes of the version's GitHub Release.
 
 - Removed the template demo devices, the Open-Meteo weather example, their scenes, widget and tests. SDK checked: `@gladysassistant/integration-sdk` 0.16.1 is already the latest version.
 
-[Unreleased]: https://github.com/gboulvin/gladys-prix-granules-et-bois-buche/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-prix-granules-et-bois-buche/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-prix-granules-et-bois-buche/releases/tag/v1.1.0
