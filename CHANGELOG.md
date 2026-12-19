@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Prix granulés et bois bûche integration, created from the Gladys JavaScript template.
+- Pellet price index read from Propellet (cloud, France): bulk, 15 kg bag, pallet and energy cost per kWh sensors, with history.
+- Scene trigger `new_price_index`, scene action `refresh_prices`, dashboard widget `pellet_prices`.
+- "Test the Propellet source" configuration button; manifest texts in en, fr, de and es; new cover image.
+
+### Changed
+
+- Removed the template demo devices, the Open-Meteo weather example, their scenes, widget and tests. SDK checked: `@gladysassistant/integration-sdk` 0.16.1 is already the latest version.
 
 [Unreleased]: https://github.com/gboulvin/gladys-prix-granules-et-bois-buche/commits/main

@@ -1,20 +1,24 @@
 # Prix granulés et bois bûche
 
-Indices de prix des granulés (Propellet / ADEME) pour le coût de chauffage bois
+Wood pellet price index (Propellet / ADEME) to follow your wood heating cost
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Prix granulés et bois bûche** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+In Gladys, open **Integrations**, then the external integrations store, search for **Prix granulés et bois bûche** and click **Install**.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab. The only setting is the refresh interval (default 6 hours: the index changes once a quarter). The **Test the Propellet source** button checks that the index can be read. No account or API key is needed. The service is cloud only and covers France.
 
-## Usage
+## Devices
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Scan for devices and add **Propellet pellet price index**. It has one sensor per price, in euros TTC, with history: bulk (€/t), 15 kg bag, pallet, and energy cost per kWh for bag and bulk. Values come from the national quarterly index published by Propellet with the CEEB; wood logs are not covered yet.
+
+## Scenes and dashboards
+
+- Trigger **New pellet price index**: fired when a new quarter index appears. Variables: period, bulk price, bag price, previous bulk price.
+- Action **Refresh pellet prices**: reads the index now. Outputs: period, bulk price, bag price.
+- Widget **Pellet prices**: live prices and a refresh button.
 
 ## Help
 

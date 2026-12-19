@@ -3,177 +3,218 @@
   "type": "device",
   "name": "Prix granulés et bois bûche",
   "description": {
-    "en": "Indices de prix des granulés (Propellet / ADEME) pour le coût de chauffage bois",
-    "fr": "Intégration Prix granulés et bois bûche pour Gladys Assistant.",
-    "de": "Prix granulés et bois bûche-Integration für Gladys Assistant.",
-    "es": "Integración de Prix granulés et bois bûche para Gladys Assistant."
+    "en": "Pellet price index (Propellet / ADEME) to follow your wood heating cost",
+    "fr": "Indice de prix des granulés (Propellet/ADEME) pour suivre le coût du chauffage bois",
+    "de": "Pelletpreisindex (Propellet/ADEME) zur Verfolgung Ihrer Holzheizkosten",
+    "es": "Índice de precios de pellets (Propellet/ADEME) para seguir el coste de calefacción"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-prix-granules-et-bois-buche:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-prix-granules-et-bois-buche/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Reads the quarterly wood pellet price index published by Propellet (with the CEEB). No account, no API key.",
+        "fr": "Lit l'indice trimestriel du prix des granulés de bois publié par Propellet (avec le CEEB). Pas de compte, pas de clé d'API.",
+        "de": "Liest den vierteljährlichen Holzpelletpreisindex von Propellet (mit dem CEEB). Kein Konto, kein API-Schlüssel.",
+        "es": "Lee el índice trimestral de precios de pellets publicado por Propellet (con el CEEB). Sin cuenta ni clave de API."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.propellet.fr/le-granule-de-bois/le-prix-du-granule/",
+          "label": {
+            "en": "Propellet price index",
+            "fr": "Indice de prix Propellet",
+            "de": "Propellet-Preisindex",
+            "es": "Índice de precios Propellet"
+          }
         }
-      ]
-    },
-    {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the index page is read, in seconds. The index changes once a quarter.",
+        "fr": "Fréquence de lecture de la page de l'indice, en secondes. L'indice change une fois par trimestre.",
+        "de": "Wie oft die Indexseite gelesen wird, in Sekunden. Der Index ändert sich einmal pro Quartal.",
+        "es": "Frecuencia de lectura de la página del índice, en segundos. El índice cambia una vez por trimestre."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 21600,
+      "min": 3600,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_source",
+      "label": {
+        "en": "Test the Propellet source",
+        "fr": "Tester la source Propellet",
+        "de": "Propellet-Quelle testen",
+        "es": "Probar la fuente Propellet"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_price_index",
+      "label": {
+        "en": "New pellet price index",
+        "fr": "Nouvel indice de prix des granulés",
+        "de": "Neuer Pelletpreisindex",
+        "es": "Nuevo índice de precios de pellets"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Propellet published the index of a new quarter.",
+        "fr": "Propellet a publié l'indice d'un nouveau trimestre.",
+        "de": "Propellet hat den Index eines neuen Quartals veröffentlicht.",
+        "es": "Propellet ha publicado el índice de un nuevo trimestre."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Index",
+            "fr": "Indice",
+            "de": "Index",
+            "es": "Índice"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "period",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Period (e.g. 2026-T3)",
+            "fr": "Période (ex. 2026-T3)",
+            "de": "Zeitraum (z. B. 2026-T3)",
+            "es": "Periodo (p. ej. 2026-T3)"
+          }
+        },
+        {
+          "key": "bulk_price",
+          "type": "number",
+          "label": {
+            "en": "Bulk price (€/t)",
+            "fr": "Prix en vrac (€/t)",
+            "de": "Preis lose (€/t)",
+            "es": "Precio a granel (€/t)"
+          }
+        },
+        {
+          "key": "bag_price",
+          "type": "number",
+          "label": {
+            "en": "15 kg bag price (€)",
+            "fr": "Prix du sac de 15 kg (€)",
+            "de": "Preis Sack 15 kg (€)",
+            "es": "Precio saco 15 kg (€)"
+          }
+        },
+        {
+          "key": "previous_bulk_price",
+          "type": "number",
+          "label": {
+            "en": "Previous bulk price (€/t)",
+            "fr": "Prix en vrac précédent (€/t)",
+            "de": "Vorheriger Preis lose (€/t)",
+            "es": "Precio a granel anterior (€/t)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_prices",
+      "label": {
+        "en": "Refresh pellet prices",
+        "fr": "Actualiser les prix des granulés",
+        "de": "Pelletpreise aktualisieren",
+        "es": "Actualizar precios de pellets"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the Propellet index now and update the sensors.",
+        "fr": "Lit l'indice Propellet maintenant et met à jour les capteurs.",
+        "de": "Liest den Propellet-Index jetzt und aktualisiert die Sensoren.",
+        "es": "Lee el índice Propellet ahora y actualiza los sensores."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "period",
+          "type": "string",
+          "label": {
+            "en": "Period",
+            "fr": "Période",
+            "de": "Zeitraum",
+            "es": "Periodo"
+          }
+        },
+        {
+          "key": "bulk_price",
+          "type": "number",
+          "label": {
+            "en": "Bulk price (€/t)",
+            "fr": "Prix en vrac (€/t)",
+            "de": "Preis lose (€/t)",
+            "es": "Precio a granel (€/t)"
+          }
+        },
+        {
+          "key": "bag_price",
+          "type": "number",
+          "label": {
+            "en": "15 kg bag price (€)",
+            "fr": "Prix du sac de 15 kg (€)",
+            "de": "Preis Sack 15 kg (€)",
+            "es": "Precio saco 15 kg (€)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "pellet_prices",
+      "label": {
+        "en": "Pellet prices",
+        "fr": "Prix des granulés",
+        "de": "Pelletpreise",
+        "es": "Precios de pellets"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Bulk and bag pellet prices, energy cost per kWh, refresh button.",
+        "fr": "Prix des granulés en vrac et en sac, coût du kWh, bouton d'actualisation.",
+        "de": "Pelletpreise lose und im Sack, Kosten pro kWh, Aktualisieren-Schaltfläche.",
+        "es": "Precios de pellets a granel y en saco, coste por kWh, botón de actualizar."
+      },
+      "icon": "flame",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["FR"]
 }
