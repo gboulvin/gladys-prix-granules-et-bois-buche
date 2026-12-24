@@ -8,8 +8,8 @@
     "de": "Pelletpreisindex (Propellet/ADEME) zur Verfolgung Ihrer Holzheizkosten",
     "es": "Índice de precios de pellets (Propellet/ADEME) para seguir el coste de calefacción"
   },
-  "version": "1.1.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-prix-granules-et-bois-buche:1.1.0",
+  "version": "1.1.1",
+  "docker_image": "ghcr.io/gboulvin/gladys-prix-granules-et-bois-buche:1.1.1",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-prix-granules-et-bois-buche/main/cover.png",
   "categories": ["energy"],
